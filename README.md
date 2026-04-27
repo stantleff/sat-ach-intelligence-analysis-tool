@@ -54,6 +54,8 @@ The goal of the system is to reduce bias, improve traceability, and support more
 
 ![Hypotheses and Evidence](docs/screenshots/hypotheses-evidence.png)
 
+![Hypotheses and Evidence](docs/screenshots/hypotheses-evidence1.png)
+
 ### ACH Rating Matrix
 
 ![ACH Rating Matrix](docs/screenshots/ach-matrix.png)
@@ -62,6 +64,8 @@ The goal of the system is to reduce bias, improve traceability, and support more
 
 ![AI Agent Summary](docs/screenshots/ai-summary.png)
 
+![AI Agent Summary](docs/screenshots/ai-summary1.png)
+
 ### Audit Log
 
 ![Audit Log](docs/screenshots/audit-log.png)
@@ -69,6 +73,8 @@ The goal of the system is to reduce bias, improve traceability, and support more
 ### Report View
 
 ![Report View](docs/screenshots/report-view.png)
+
+![Report View](docs/screenshots/report-view1.png)
 
 ---
 
