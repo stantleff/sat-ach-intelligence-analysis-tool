@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+.venv/
+
+# Flask / local database
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploads / user-submitted files
+app/static/uploads/
+
+# Environment variables / secrets
+.env
+
+# Mac files
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

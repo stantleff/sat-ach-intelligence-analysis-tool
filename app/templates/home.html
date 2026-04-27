@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-panel mb-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <div class="hero-eyebrow">
+                <i class="bi bi-diagram-3 me-2"></i>Intelligence Analysis Support Platform
+            </div>
+            <h1 class="hero-title">Structured Analytic Technique Dashboard</h1>
+            <p class="hero-text">
+                Support collaborative Analysis of Competing Hypotheses (ACH) through shared topics,
+                hypothesis comparison, evidence submission, matrix scoring, and transparent audit tracking.
+            </p>
+
+            {% if not current_user.is_authenticated %}
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <a href="{{ url_for('main.login') }}" class="btn btn-light btn-lg">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                    </a>
+                    <a href="{{ url_for('main.register') }}" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-person-plus me-2"></i>Register
+                    </a>
+                </div>
+            {% else %}
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <a href="{{ url_for('main.create_analysis') }}" class="btn btn-light btn-lg">
+                        <i class="bi bi-plus-circle me-2"></i>Create Analysis
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="col-lg-4">
+            <div class="hero-stat-card">
+                <div class="hero-stat-label">Shared Analysis Topics</div>
+                <div class="hero-stat-number">{{ analyses|length if current_user.is_authenticated else 0 }}</div>
+                <div class="hero-stat-subtext">
+                    {% if current_user.is_authenticated %}
+                        Active collaborative topics available to review and contribute to.
+                    {% else %}
+                        Log in to access collaborative topics.
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if current_user.is_authenticated %}
+    <section class="section-shell">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">
+                    <i class="bi bi-collection me-2"></i>Shared Analysis Topics
+                </h2>
+                <p class="section-subtitle">Open a topic to add hypotheses, evidence, ratings, and review audit history.</p>
+            </div>
+            <a href="{{ url_for('main.create_analysis') }}" class="btn btn-dark app-btn">
+                <i class="bi bi-plus-circle me-2"></i>Create Topic
+            </a>
+        </div>
+
+        {% if analyses %}
+            <div class="row g-4">
+                {% for analysis in analyses %}
+                    <div class="col-lg-6">
+                        <div class="app-card h-100">
+                            <div class="app-card-body">
+                                <div class="topic-meta mb-2">
+                                    <span><i class="bi bi-person me-1"></i>{{ analysis.author.username }}</span>
+                                    <span><i class="bi bi-calendar3 ms-3 me-1"></i>{{ analysis.created_at.strftime('%b %d, %Y') }}</span>
+                                </div>
+
+                                <h4 class="topic-title mb-3">
+                                    <a href="{{ url_for('main.analysis_detail', analysis_id=analysis.id) }}" class="text-decoration-none">
+                                        {{ analysis.title }}
+                                    </a>
+                                </h4>
+
+                                <div class="topic-question-label">Analytic Question</div>
+                                <p class="topic-question">{{ analysis.analytic_question }}</p>
+
+                                {% if analysis.description %}
+                                    <p class="topic-description">
+                                        {{ analysis.description[:180] }}{% if analysis.description|length > 180 %}...{% endif %}
+                                    </p>
+                                {% endif %}
+                            </div>
+
+                            <div class="app-card-footer">
+                                <a href="{{ url_for('main.analysis_detail', analysis_id=analysis.id) }}" class="btn btn-outline-dark app-btn-sm">
+                                    <i class="bi bi-arrow-right-circle me-1"></i>Open Topic
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="bi bi-folder2-open empty-state-icon"></i>
+                <h4>No analysis topics yet</h4>
+                <p class="mb-3">Create the first shared topic to begin collaborative ACH analysis.</p>
+                <a href="{{ url_for('main.create_analysis') }}" class="btn btn-dark">
+                    <i class="bi bi-plus-circle me-1"></i>Create Topic
+                </a>
+            </div>
+        {% endif %}
+    </section>
+{% endif %}
+{% endblock %}
