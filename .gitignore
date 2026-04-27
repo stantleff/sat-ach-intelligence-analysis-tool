@@ -15,7 +15,8 @@ instance/
 *.sqlite3
 
 # Uploads / user-submitted files
-app/static/uploads/
+app/static/uploads/*
+!app/static/uploads/.gitkeep
 
 # Environment variables / secrets
 .env
