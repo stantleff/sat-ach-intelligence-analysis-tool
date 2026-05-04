@@ -89,9 +89,19 @@
                             </div>
 
                             <div class="app-card-footer">
-                                <a href="{{ url_for('main.analysis_detail', analysis_id=analysis.id) }}" class="btn btn-outline-dark app-btn-sm">
-                                    <i class="bi bi-arrow-right-circle me-1"></i>Open Topic
-                                </a>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <a href="{{ url_for('main.analysis_detail', analysis_id=analysis.id) }}" class="btn btn-outline-dark app-btn-sm">
+                                        <i class="bi bi-arrow-right-circle me-1"></i>Open Topic
+                                    </a>
+
+                                    <form method="POST"
+                                          action="{{ url_for('main.delete_analysis', analysis_id=analysis.id) }}"
+                                          onsubmit="return confirm('Are you sure you want to delete this topic? This will permanently delete its hypotheses, evidence, ratings, audit logs, and uploaded evidence files.');">
+                                        <button type="submit" class="btn btn-outline-danger app-btn-sm">
+                                            <i class="bi bi-trash3 me-1"></i>Delete Topic
+                                        </button>
+                                    </form>
+                                </div>
                             </div>
                         </div>
                     </div>

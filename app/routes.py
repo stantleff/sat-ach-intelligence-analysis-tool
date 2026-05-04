@@ -165,7 +165,6 @@ def generate_ai_summary_data(analysis):
         elif rating.value == 0:
             neutral_evidence.append(evidence)
 
-    # Confidence assessment
     if close_competitor:
         confidence_assessment = "Moderate confidence"
     elif contradicting_evidence and len(contradicting_evidence) >= len(supporting_evidence):
@@ -175,7 +174,6 @@ def generate_ai_summary_data(analysis):
     else:
         confidence_assessment = "Moderate confidence"
 
-    # Smarter narrative
     summary_parts = []
 
     summary_parts.append(
@@ -224,7 +222,6 @@ def generate_ai_summary_data(analysis):
 
     summary_text = " ".join(summary_parts)
 
-    # Recommended next step
     if close_competitor:
         recommended_next_step = (
             "Prioritize collection or review of evidence that can more clearly distinguish the leading hypothesis from "
@@ -365,6 +362,30 @@ def create_analysis():
         return redirect(url_for("main.home"))
 
     return render_template("create_analysis.html", title="New Analysis", form=form)
+
+
+@main.route("/analysis/<int:analysis_id>/delete", methods=["POST"])
+@login_required
+def delete_analysis(analysis_id):
+    analysis = Analysis.query.get_or_404(analysis_id)
+    analysis_title = analysis.title
+
+    evidence_items = Evidence.query.filter_by(analysis_id=analysis.id).all()
+
+    for evidence in evidence_items:
+        if evidence.file_path:
+            delete_uploaded_file(evidence.file_path)
+
+    Rating.query.filter_by(analysis_id=analysis.id).delete()
+    AuditLog.query.filter_by(analysis_id=analysis.id).delete()
+    Evidence.query.filter_by(analysis_id=analysis.id).delete()
+    Hypothesis.query.filter_by(analysis_id=analysis.id).delete()
+
+    db.session.delete(analysis)
+    db.session.commit()
+
+    flash(f"Analysis topic '{analysis_title}' was deleted successfully.", "info")
+    return redirect(url_for("main.home"))
 
 
 @main.route("/analysis/<int:analysis_id>", methods=["GET", "POST"])
